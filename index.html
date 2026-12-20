@@ -203,6 +203,60 @@ body.bn .sign{font-family:'Galada',serif;font-size:30px}
 .petal{position:absolute;top:-30px;width:12px;height:9px;border-radius:12px 0 12px 0;opacity:.85;animation:petal linear infinite}
 @keyframes petal{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
+/* ===== wide screens (laptop / PC) ===== */
+.txt{width:100%}
+@media (min-width:900px){
+  body{font-size:20px;background:var(--paper)}
+  body.bn{font-size:17px}
+  main{max-width:none;box-shadow:none}
+  main:after{content:"";position:fixed;inset:14px;border:1px solid var(--gold-l);pointer-events:none;z-index:30;border-radius:4px;
+    box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(191,138,47,.35)}
+  .lang{left:auto;right:34px;transform:none;top:26px}
+  main .pg{padding:90px max(72px,calc((100vw - 1180px)/2))}
+  .pg.side{flex-direction:row;gap:clamp(40px,6vw,100px);text-align:left}
+  .pg.side.flip{flex-direction:row-reverse}
+  .pg.side .scene{flex:1 1 0;max-width:540px !important}
+  .pg.side .txt{flex:1 1 0;max-width:520px}
+  .pg.side .sub,.pg.side .closing{margin-left:0;max-width:480px}
+  .pg.side .btns,.pg.side .count{justify-content:flex-start}
+  .pg.side .orn{justify-content:flex-start}
+  .pg.side .orn:before{display:none}
+  .pg.side .map{margin-left:0;max-width:480px}
+  .pg.side .count div:first-child{padding-left:0}
+  .t{font-size:clamp(44px,4.4vw,64px)}
+  body.bn .t{font-size:clamp(42px,4vw,58px)}
+  .kicker{font-size:15px}
+  .sub{font-size:20px;max-width:560px}
+  body.bn .sub{font-size:17px}
+  .date{font-size:24px} body.bn .date{font-size:19px}
+  .place{font-size:20px} body.bn .place{font-size:17px}
+  .btn{font-size:15px;padding:9px 16px}
+  .count b{font-size:52px} .count div{min-width:96px}
+  .count small{font-size:13px}
+  .sign{font-size:56px} body.bn .sign{font-size:40px}
+  .closing{font-size:21px} body.bn .closing{font-size:17px}
+  .ev .tag{font-size:14px}
+  .thread{width:240px;height:64px}
+  /* cover */
+  #cover{padding-top:90px}
+  .cover-stage{max-width:470px}
+  .cover-stage .scene{max-width:470px;margin-bottom:-104px}
+  .env-names .script{font-size:46px} body.bn .env-names .script{font-size:38px}
+  .seal{width:80px;height:80px;margin:-40px 0 0 -40px;font-size:20px}
+  .blessing{font-size:22px} body.bn .blessing{font-size:20px}
+  .butterfly{width:42px;height:42px}
+  /* couple */
+  #couple .sub{max-width:640px}
+  .couple{gap:40px;margin-top:34px}
+  .person{max-width:300px}
+  .pname{font-size:24px} body.bn .pname{font-size:19px}
+  .role{font-size:14px}
+  .and{margin-bottom:90px}
+  .and svg{width:44px;height:44px}
+  .petal{width:16px;height:12px}
+}
+@media (min-width:1400px){ .pg.side .scene{max-width:600px !important} }
+
 /* still (no animation) version — painted look */
 .still .scene svg [fill]:not([stroke]):not([fill="none"]):not([fill="#fff"]):not(.glow){stroke:#6b4030;stroke-width:1;stroke-opacity:.7;paint-order:stroke}
 .still .scene svg .fall{opacity:.9}
@@ -275,12 +329,14 @@ body.bn .sign{font-family:'Galada',serif;font-size:30px}
 </section>
 
 <!-- 2. WE ARE GETTING MARRIED -->
-<section class="pg" id="hello">
+<section class="pg side" id="hello">
   <div class="scene pop" data-scene="hello"></div>
+  <div class="txt">
   <p class="kicker rv"><span class="bn">শুভ বিবাহ</span><span class="en">Save the date</span></p>
   <h1 class="t rv d1"><span class="bn">আমরা বিয়ে করছি!</span><span class="en">We're getting married!</span></h1>
   <p class="date rv d2"><span class="en">28 – 31 January 2027</span><span class="bn">২৮ – ৩১ জানুয়ারি ২০২৭</span></p>
   <p class="place rv d3"><span class="en">Dhaka &amp; Patuakhali</span><span class="bn">ঢাকা ও পটুয়াখালী</span></p>
+  </div>
   <svg class="thread r" viewBox="0 0 150 40"><path d="M0 30 C30 10 50 38 80 22 S130 12 150 26"/></svg>
 </section>
 
@@ -305,8 +361,9 @@ body.bn .sign{font-family:'Galada',serif;font-size:30px}
 </section>
 
 <!-- 4. COUNTDOWN -->
-<section class="pg" id="countdown">
+<section class="pg side flip" id="countdown">
   <div class="scene pop" data-scene="countdown"></div>
+  <div class="txt">
   <h2 class="t rv"><span class="bn">আর মাত্র</span><span class="en">Counting the days</span></h2>
   <div class="count rv d1" aria-live="polite">
     <div><b id="cd-d">–</b><small><span class="en">Days</span><span class="bn">দিন</span></small></div>
@@ -315,6 +372,7 @@ body.bn .sign{font-family:'Galada',serif;font-size:30px}
     <div><b id="cd-s">–</b><small><span class="en">Secs</span><span class="bn">সেকেন্ড</span></small></div>
   </div>
   <p class="sub rv d2"><span class="en">until the celebrations begin. We can hardly wait!</span><span class="bn">উৎসব শুরু হতে বাকি। আর তর সইছে না!</span></p>
+  </div>
   <svg class="thread" viewBox="0 0 150 40"><path d="M0 30 C30 10 50 38 80 22 S130 12 150 26"/></svg>
 </section>
 
@@ -322,13 +380,15 @@ body.bn .sign{font-family:'Galada',serif;font-size:30px}
 <div id="events"></div>
 
 <!-- 9. SEE YOU -->
-<section class="pg" id="bye">
+<section class="pg side" id="bye">
   <div class="scene" data-scene="scooter" style="max-width:420px"></div>
+  <div class="txt">
   <h2 class="t rv"><span class="bn">দেখা হবে!</span><span class="en">See you there!</span></h2>
   <p class="closing rv d1"><span class="en">We would be truly honoured to celebrate these special days with you. Your presence and blessings mean the world to us.</span><span class="bn">এই বিশেষ দিনগুলোতে আপনাদের সান্নিধ্য পেলে আমরা কৃতজ্ঞ ও আনন্দিত হব। আপনাদের আশীর্বাদই আমাদের পাথেয়।</span></p>
   <p class="sub rv d2" style="margin-top:14px"><span class="en">With love,</span><span class="bn">ভালোবাসা নেবেন</span></p>
   <p class="sign rv d3"><span class="en">Noyon &amp; Debasree</span><span class="bn">নয়ন ও দেবশ্রী</span></p>
   <div class="orn rv d4"><span>❦</span></div>
+  </div>
 </section>
 
 </main>
@@ -697,8 +757,8 @@ function calLink(e){
 (function(){
   var html = '', thr = '<svg class="thread{R}" viewBox="0 0 150 40"><path d="M0 30 C30 10 50 38 80 22 S130 12 150 26"/></svg>';
   EVENTS.forEach(function(e, i){
-    html += '<section class="pg ev ' + (e.cls || '') + '">' +
-      '<div class="scene pop" data-scene="' + e.scene + '"></div>' +
+    html += '<section class="pg ev side' + (i % 2 ? ' flip ' : ' ') + (e.cls || '') + '">' +
+      '<div class="scene pop" data-scene="' + e.scene + '"></div><div class="txt">' +
       '<span class="tag rv">' + L(e.tag) + '</span>' +
       '<h2 class="t rv d1">' + L(e.title) + '</h2>' +
       '<p class="sub rv d2">' + L(e.sub) + '</p>' +
@@ -710,7 +770,7 @@ function calLink(e){
         '<a class="btn solid" target="_blank" rel="noopener" href="' + calLink(e) + '">' + L(['Add to calendar','ক্যালেন্ডারে রাখুন']) + '</a>' +
       '</div>' +
       (e.embed ? '<div class="map" id="map' + i + '" data-src="' + e.embed + '"></div>' : '') +
-      thr.replace('{R}', i % 2 ? '' : ' r') +
+      '</div>' + thr.replace('{R}', i % 2 ? '' : ' r') +
     '</section>';
   });
   document.getElementById('events').outerHTML = html;
