@@ -175,6 +175,13 @@ body.bn .env-names .script{font-size:28px}
 .portrait img{display:block;width:100%;border-radius:999px 999px 6px 6px}
 .names2{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;text-align:center}
 .names2 .hrt{flex:none}
+.names2>div{flex:1 1 0}
+@media (max-width:899px){.names2{flex-direction:column;gap:8px} .names2>div{flex:none}}
+@media (min-width:900px){.names2{align-items:flex-start} .names2 .hrt{align-self:center}}
+.names2 .role,.names2 .pname{display:block}
+.pinfo{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.45}
+body.bn .pinfo{font-size:13px}
+@media (min-width:900px){.pinfo{font-size:16px} body.bn .pinfo{font-size:14.5px}}
 .peek-art{display:block;width:80%;margin:0 auto;animation:peekimg 3.4s ease-in-out infinite;
   -webkit-mask-image:radial-gradient(ellipse 70% 95% at 50% 75%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 70% 95% at 50% 75%,#000 62%,transparent 100%)}
 @keyframes peekimg{0%,100%{transform:translateY(10px)}50%{transform:translateY(-4px)}}
@@ -380,9 +387,9 @@ body.bn .sign{font-family:'Galada',serif;font-size:30px}
     <h2 class="t rv d1"><span class="bn">বর ও কনে</span><span class="en">The Bride &amp; Groom</span></h2>
     <p class="sub rv d2"><span class="en">Together with our families, we joyfully invite you to share in our happiness as we begin our new journey together.</span><span class="bn">আমাদের নতুন জীবনের শুভ সূচনায় পরিবারের সাথে আপনাকে সাদর আমন্ত্রণ জানাচ্ছি। আপনার উপস্থিতি ও আশীর্বাদেই আমাদের এই আনন্দ পূর্ণতা পাবে।</span></p>
     <div class="names2 rv d3">
-      <div><span class="role"><span class="en">The Groom</span><span class="bn">বর</span></span><span class="pname"><span class="en">Noyon Kumar Sarkar</span><span class="bn">নয়ন কুমার সরকার</span></span></div>
+      <div><span class="role"><span class="en">The Groom</span><span class="bn">বর</span></span><span class="pname"><span class="en">Noyon Kumar Sarkar</span><span class="bn">নয়ন কুমার সরকার</span></span><span class="pinfo"><span class="en">Graduate Research Assistant<br>Gachon University, South Korea</span><span class="bn">গ্র্যাজুয়েট রিসার্চ অ্যাসিস্ট্যান্ট<br>গাচন বিশ্ববিদ্যালয়, দক্ষিণ কোরিয়া</span></span></div>
       <svg class="hrt" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="#a51d33"/></svg>
-      <div><span class="role"><span class="en">The Bride</span><span class="bn">কনে</span></span><span class="pname"><span class="en">Debasree Sen Oisay</span><span class="bn">দেবশ্রী সেন ঐশী</span></span></div>
+      <div><span class="role"><span class="en">The Bride</span><span class="bn">কনে</span></span><span class="pname"><span class="en">Debasree Sen Oisay</span><span class="bn">দেবশ্রী সেন ঐশী</span></span><span class="pinfo"><span class="en">Senior Executive <span style="white-space:nowrap">(R&amp;D Formulation)</span><br>Beacon Pharmaceuticals PLC</span><span class="bn">সিনিয়র এক্সিকিউটিভ (আরঅ্যান্ডডি ফর্মুলেশন)<br>বীকন ফার্মাসিউটিক্যালস পিএলসি</span></span></div>
     </div>
   </div>
 </section>
@@ -766,7 +773,7 @@ var EVENTS = [
   { scene:'bouBhat', tag:['Reception','বৌভাত'],
     title:['Post-Wedding Reception','বৌভাত'],
     sub:['The groom promises the bride food and clothing for life. Come share the feast with us!','ভাত-কাপড়ের দায়িত্ব নেওয়ার দিন। আমাদের সাথে আনন্দভোজে যোগ দিন!'],
-    date:['Sunday, 31 January 2027','রবিবার, ৩১ জানুয়ারি ২০২৭'], ymd:'20270131',
+    date:['Sunday, 31 January 2027 · 7:30 PM','রবিবার, ৩১ জানুয়ারি ২০২৭ · সন্ধ্যা ৭:৩০'], ymd:'20270131', utc:['133000','163000'],
     place:['Bashabo Community Center, Dhaka 1214','বাসাবো কমিউনিটি সেন্টার, ঢাকা ১২১৪'],
     dir:'https://maps.google.com/?cid=10233070256799934700',
     embed:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.119831644177!2d90.42502222479176!3d23.74310583905725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b86bc150ab2b%3A0x8e032b2e722ce8ec!2sPCVH%2B522%20Bashabo%20Community%20Center%2C%20Dhaka%201214%2C%20Bangladesh!5e0!3m2!1sen!2skr!4v1796367338109!5m2!1sen!2skr' }
